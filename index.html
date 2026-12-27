@@ -190,37 +190,6 @@
       border-color: var(--soft);
     }
 
-    .stats {
-      display: flex;
-      gap: 1rem;
-      max-width: 1100px;
-      margin: 0 auto 3rem;
-      padding: 0 3rem;
-    }
-
-    .stat-card {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.3rem 1.6rem;
-    }
-
-    .stat-n {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: var(--text);
-      display: block;
-    }
-
-    .stat-l {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-    }
-
     .section {
       max-width: 1100px;
       margin: 0 auto;
@@ -444,10 +413,6 @@
       animation: fadeUp 0.5s ease forwards;
     }
 
-    .stats {
-      animation: fadeUp 0.5s ease 0.1s both;
-    }
-
     .section {
       animation: fadeUp 0.5s ease 0.2s both;
     }
@@ -478,13 +443,6 @@
       <a href="contact.html" class="btn-ghost">Get in touch</a>
     </div>
   </section>
-
-  <div class="stats">
-    <div class="stat-card"><span class="stat-n" id="stat-total">—</span><span class="stat-l">Projects</span>
-    </div>
-    <div class="stat-card"><span class="stat-n">4+</span><span class="stat-l">Years Coding</span></div>
-    <div class="stat-card"><span class="stat-n">Utah</span><span class="stat-l">Based In</span></div>
-  </div>
 
   <section class="section" id="selected">
     <div class="section-header">
@@ -530,7 +488,7 @@
     }
 
     function buildCard(project) {
-      const imgContent = project.image ? `<img src="${project.image}" alt="${project.title}" onerror="this.parentElement.innerHTML='NO IMAGE'">` : 'NO IMAGE';
+      const imgContent = project.image ? `<img src="${project.image}" alt="${project.title}" style="object-position: ${project.imagePosition || 'center'}" onerror="this.parentElement.innerHTML='NO IMAGE'">` : 'NO IMAGE';
       const tagsHTML = project.tags.map(t => `<span class="tag">${t}</span>`).join('');
       return `<a class="project-card" href="project.html?id=${project.id}">
       <div class="card-img">${imgContent}</div>
@@ -550,8 +508,6 @@
       if (p.selected) selectedGrid.innerHTML += buildCard(p);
       allGrid.innerHTML += buildCard(p);
     });
-    document.getElementById('stat-total').textContent = projects.length;
-    document.getElementById('stat-ai').textContent = projects.filter(p => p.aiUse > 0).length;
   </script>
 </body>
 

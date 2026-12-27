@@ -40,7 +40,7 @@
     .tag { font-size: 0.68rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--surface); color: var(--soft); border: 1px solid var(--border); }
 
     .project-image { width: 100%; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, var(--accent-dim), var(--surface)); border: 1px solid var(--border); margin-bottom: 3rem; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
-    .project-image img { width: 100%; height: 100%; object-fit: cover; }
+    .project-image:has(img) { aspect-ratio: auto; } .project-image img { display: block; width: 100%; height: auto; }
 
     /* Meter+description grouped cards */
     .meter-card {

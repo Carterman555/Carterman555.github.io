@@ -4,6 +4,7 @@
 //
 //  aiUse     : 0–4  (0 = no AI, 4 = almost entirely AI-generated)
 //  tutorialUse: 0–4  (0 = no tutorial used — meter will be HIDDEN)
+//  imagePosition: optional, which part of the image the homepage card keeps when cropping (e.g. "left")
 //  selected  : true  = show in "Selected Projects" on homepage
 //
 // ============================================================
@@ -80,6 +81,31 @@ The card logic contains a lot of inheritance, which complicates the logic. If I 
     selected: false
   },
   {
+    id: "amazing-movie-database",
+    title: "Amazing Movie Database",
+    dateRange: "Dec 2026",
+    description: [
+      "Amazing Movie Database is a website for browsing and searching movies, TV shows, and people.",
+      "School project built with plain HTML, CSS, and JavaScript. All of the data comes from [The Movie Database (TMDB) API](https://developer.themoviedb.org/docs)."
+    ],
+    details: `## Features
+- Shows popular movies, TV shows, and people, with a search across all three.
+- Movie and TV show pages display details, posters, and cast.
+- Person pages display a biography and acting history.
+- A "show more" button loads additional pages of results.`,
+    image: "images/amazing_movie_database.png", imagePosition: "left",
+    tags: ["JavaScript", "HTML", "CSS"],
+    aiUse: 1,
+    aiDescription: "The project was coded by hand with occasional help from AI. README was written by Claude.",
+    tutorialUse: 1,
+    tutorialDescription: "I was given direction with assignment instructions along with starter code for API usage.",
+    links: {
+      github: "https://github.com/Carterman555/amazing_movie_database",
+      live: ""
+    },
+    selected: true
+  },
+  {
     id: "text-editor",
     title: "Text Editor",
     dateRange: "Mar 2026 - Aug 2026",
@@ -125,7 +151,7 @@ file.
     links: {
       github: "https://github.com/Carterman555/text_editor"
     },
-    selected: false
+    selected: true
   },
   {
     id: "neural-network",
@@ -145,7 +171,7 @@ file.
       github: "https://github.com/Carterman555/neural_net",
       live: ""
     },
-    selected: true
+    selected: false
   },
   {
     id: "ai-asteroids",
@@ -166,7 +192,7 @@ file.
       github: "https://github.com/Carterman555/ai_asteroids",
       live: ""
     },
-    selected: true
+    selected: false
   },
   {
     id: "blokus",
